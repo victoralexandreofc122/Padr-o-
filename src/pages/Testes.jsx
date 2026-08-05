@@ -1,0 +1,119 @@
+import { Link } from 'react-router-dom'
+import { QUIZZES } from '../content/quizzes.js'
+import { ETAPAS_POR_ID } from '../content/trilha.js'
+import { KEYS, useStored } from '../lib/storage.js'
+import { data } from '../lib/format.js'
+import { IconProva, IconTrofeu } from '../components/Icons.jsx'
+
+export default function Testes() {
+  const [resultados] = useStored(KEYS.quizzes, {})
+
+  const feitos = Object.values(resultados || {}).filter((r) => r?.aprovado).length
+
+  return (
+    <div>
+      <div className="page-head">
+        <div className="page-eyebrow">Avaliação</div>
+        <h1 className="page-title">Testes</h1>
+        <p className="page-sub">
+          Descubra o que realmente fixou. Todas as alternativas trazem explicação —
+          inclusive as erradas, que é onde está a maior parte do aprendizado.
+        </p>
+      </div>
+
+      <div className="grid grid-4" style={{ marginBottom: 'var(--sp-6)' }}>
+        <div className="stat-tile">
+          <div className="stat-valor">{QUIZZES.length}</div>
+          <div className="stat-rotulo">Testes disponíveis</div>
+        </div>
+        <div className="stat-tile">
+          <div className="stat-valor" style={{ color: 'var(--brand)' }}>
+            {feitos}
+          </div>
+          <div className="stat-rotulo">Testes aprovados</div>
+        </div>
+        <div className="stat-tile">
+          <div className="stat-valor">
+            {QUIZZES.reduce((s, q) => s + q.questoes.length, 0)}
+          </div>
+          <div className="stat-rotulo">Questões no total</div>
+        </div>
+        <div className="stat-tile">
+          <div className="stat-valor">70%</div>
+          <div className="stat-rotulo">Nota de corte padrão</div>
+        </div>
+      </div>
+
+      <div className="stack">
+        {QUIZZES.map((quiz) => {
+          const r = resultados?.[quiz.id]
+          const etapa = ETAPAS_POR_ID[quiz.etapa]
+          return (
+            <Link key={quiz.id} to={`/teste/${quiz.id}`} className="card card-link">
+              <div className="row-between">
+                <div className="row" style={{ gap: 'var(--sp-4)', flex: 1 }}>
+                  <div
+                    className="modulo-icone"
+                    style={{
+                      margin: 0,
+                      background: r?.aprovado ? 'var(--brand-soft)' : 'var(--surface-3)',
+                      color: r?.aprovado ? 'var(--brand-text)' : 'var(--text-mute)',
+                    }}
+                  >
+                    {r?.aprovado ? <IconTrofeu /> : <IconProva />}
+                  </div>
+                  <div>
+                    {etapa && (
+                      <div className="xs muted">
+                        Etapa {etapa.numero} · {etapa.titulo}
+                      </div>
+                    )}
+                    <div className="card-title" style={{ marginBottom: 2 }}>
+                      {quiz.titulo}
+                    </div>
+                    <p className="card-text">{quiz.descricao}</p>
+                  </div>
+                </div>
+
+                <div style={{ textAlign: 'right', minWidth: 120 }}>
+                  {r ? (
+                    <>
+                      <div
+                        className="stat-valor"
+                        style={{
+                          fontSize: 'var(--fs-xl)',
+                          color: r.aprovado ? 'var(--ok)' : 'var(--warn)',
+                        }}
+                      >
+                        {r.nota}%
+                      </div>
+                      <div className="xs muted">
+                        {r.aprovado ? 'Aprovado' : 'Refazer'} · {data(r.em)}
+                      </div>
+                      <div className="xs muted">
+                        {r.tentativas}{' '}
+                        {r.tentativas === 1 ? 'tentativa' : 'tentativas'}
+                      </div>
+                    </>
+                  ) : (
+                    <span className="tag">{quiz.questoes.length} questões</span>
+                  )}
+                </div>
+              </div>
+            </Link>
+          )
+        })}
+      </div>
+
+      {QUIZZES.length < 7 && (
+        <div className="callout callout-info" style={{ marginTop: 'var(--sp-6)' }}>
+          <div className="callout-title">Mais testes a caminho</div>
+          <p style={{ marginBottom: 0 }}>
+            Cada etapa da trilha ganha seu próprio teste conforme as aulas são
+            publicadas, além de um exame final que cobre a trilha inteira.
+          </p>
+        </div>
+      )}
+    </div>
+  )
+}

@@ -1,0 +1,209 @@
+/* ==========================================================================
+   Growth OS — Graficos SVG
+   ========================================================================== */
+
+.chart-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-5);
+}
+
+.chart-title {
+  font-size: var(--fs-md);
+  font-weight: 650;
+  margin: 0 0 var(--sp-1);
+}
+
+.chart-sub {
+  font-size: var(--fs-sm);
+  color: var(--text-mute);
+  margin: 0 0 var(--sp-4);
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.chart-grid-line {
+  stroke: var(--grid);
+  stroke-width: 1;
+}
+
+.chart-axis-line {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+
+.chart-label {
+  fill: var(--text-mute);
+  font-size: 11px;
+  font-family: var(--font);
+}
+
+.chart-value {
+  fill: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  margin-top: var(--sp-4);
+  font-size: var(--fs-sm);
+  color: var(--text-soft);
+}
+.chart-legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.chart-legend-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* --- Radar --- */
+.radar-web {
+  fill: none;
+  stroke: var(--grid);
+  stroke-width: 1;
+}
+.radar-spoke {
+  stroke: var(--grid);
+  stroke-width: 1;
+}
+.radar-area {
+  fill: var(--brand);
+  fill-opacity: 0.18;
+  stroke: var(--brand);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.radar-point {
+  fill: var(--brand);
+}
+.radar-ref {
+  fill: none;
+  stroke: var(--text-mute);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+/* --- Barras --- */
+.bar-rect {
+  transition: opacity var(--t);
+}
+.bar-track {
+  fill: var(--surface-3);
+}
+
+/* --- Funil --- */
+.funnel-step {
+  display: grid;
+  grid-template-columns: minmax(120px, 1.1fr) minmax(0, 2.4fr) auto;
+  gap: var(--sp-3);
+  align-items: center;
+  padding: var(--sp-3) 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.funnel-step:last-child {
+  border-bottom: none;
+}
+.funnel-name {
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+.funnel-bar-track {
+  height: 26px;
+  background: var(--surface-3);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+.funnel-bar-fill {
+  height: 100%;
+  border-radius: var(--r-sm);
+  transition: width 400ms ease;
+}
+.funnel-figs {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+.funnel-drop {
+  font-size: var(--fs-xs);
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* --- Grade de coorte --- */
+.cohort-grid {
+  overflow-x: auto;
+}
+.cohort-grid table {
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+.cohort-grid td.cell {
+  text-align: center;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--bg);
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* --- Semaforo de KPI --- */
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.status-ok {
+  background: var(--ok);
+}
+.status-warn {
+  background: var(--warn);
+}
+.status-danger {
+  background: var(--danger);
+}
+.status-none {
+  background: var(--border-strong);
+}
+
+/* --- Arvore de metricas --- */
+.metric-tree {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.metric-tree-node {
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--surface-2);
+}
+.metric-tree-root {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+.metric-tree-children {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--sp-3);
+  padding-left: var(--sp-5);
+  border-left: 2px dashed var(--border-strong);
+  margin-left: var(--sp-4);
+}
