@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { QUIZZES } from '../content/quizzes.js'
+import { QUIZZES } from '../content/quizzes/index.js'
 import { ETAPAS_POR_ID } from '../content/trilha.js'
 import { KEYS, useStored } from '../lib/storage.js'
 import { data } from '../lib/format.js'
@@ -39,8 +39,18 @@ export default function Testes() {
           <div className="stat-rotulo">Questões no total</div>
         </div>
         <div className="stat-tile">
-          <div className="stat-valor">70%</div>
-          <div className="stat-rotulo">Nota de corte padrão</div>
+          <div className="stat-valor">
+            {Math.round(
+              (Object.values(resultados || {}).reduce((s, r) => s + (r?.nota || 0), 0) /
+                Math.max(1, Object.keys(resultados || {}).length)) || 0
+            )}
+            %
+          </div>
+          <div className="stat-rotulo">
+            {Object.keys(resultados || {}).length
+              ? 'Sua nota média'
+              : 'Nenhum teste feito ainda'}
+          </div>
         </div>
       </div>
 
@@ -63,11 +73,11 @@ export default function Testes() {
                     {r?.aprovado ? <IconTrofeu /> : <IconProva />}
                   </div>
                   <div>
-                    {etapa && (
-                      <div className="xs muted">
-                        Etapa {etapa.numero} · {etapa.titulo}
-                      </div>
-                    )}
+                    <div className="xs muted">
+                      {etapa
+                        ? `Etapa ${etapa.numero} · ${etapa.titulo}`
+                        : `Exame final · nota de corte ${quiz.notaCorte}%`}
+                    </div>
                     <div className="card-title" style={{ marginBottom: 2 }}>
                       {quiz.titulo}
                     </div>
@@ -105,15 +115,15 @@ export default function Testes() {
         })}
       </div>
 
-      {QUIZZES.length < 7 && (
-        <div className="callout callout-info" style={{ marginTop: 'var(--sp-6)' }}>
-          <div className="callout-title">Mais testes a caminho</div>
-          <p style={{ marginBottom: 0 }}>
-            Cada etapa da trilha ganha seu próprio teste conforme as aulas são
-            publicadas, além de um exame final que cobre a trilha inteira.
-          </p>
-        </div>
-      )}
+      <div className="callout callout-info" style={{ marginTop: 'var(--sp-6)' }}>
+        <div className="callout-title">Como aproveitar melhor</div>
+        <p style={{ marginBottom: 0 }}>
+          Leia a explicação de todas as alternativas, inclusive quando acertar — elas
+          trazem o raciocínio por trás da resposta, que é o que se transfere para o
+          seu negócio. Refazer o teste depois de revisar as aulas vale mais do que
+          tentar adivinhar na primeira passagem.
+        </p>
+      </div>
     </div>
   )
 }

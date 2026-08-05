@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { getQuiz } from '../content/quizzes.js'
+import { getQuiz } from '../content/quizzes/index.js'
 import { ETAPAS_POR_ID } from '../content/trilha.js'
 import { KEYS, useStored } from '../lib/storage.js'
 import NaoEncontrado from './NaoEncontrado.jsx'

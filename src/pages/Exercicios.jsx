@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import BlockRenderer from '../components/BlockRenderer.jsx'
 import { PrintButton, PrintFoot, PrintHead } from '../components/Printable.jsx'
-import { EXERCICIOS } from '../content/exercicios.js'
+import { EXERCICIOS } from '../content/exercicios/index.js'
 import { AULAS_POR_ID } from '../content/aulas/index.js'
 import { KEYS, useStored } from '../lib/storage.js'
 import { IconCheck, IconRelogio } from '../components/Icons.jsx'
