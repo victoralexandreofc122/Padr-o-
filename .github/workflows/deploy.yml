@@ -31,7 +31,11 @@ jobs:
       - name: Gerar build
         run: npm run build
 
+      # enablement: true cria o site do Pages na primeira execução, evitando
+      # ter que habilitá-lo à mão em Settings antes do primeiro deploy.
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - uses: actions/upload-pages-artifact@v3
         with:
