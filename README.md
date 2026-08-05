@@ -30,9 +30,10 @@ reter antes de escalar — porque atacar o funil na ordem em que ele é desenhad
 
 ```bash
 npm install
-npm run dev      # desenvolvimento em http://localhost:5173
-npm run build    # gera a versão de produção em dist/
-npm run preview  # serve o build gerado
+npm run dev           # desenvolvimento em http://localhost:5173
+npm run build         # versão de produção em dist/ (dividida por rota)
+npm run preview       # serve o build gerado
+npm run build:single  # arquivo único em dist-single/growth-os.html
 ```
 
 Requer Node 18 ou superior.
@@ -43,9 +44,27 @@ O build é 100% estático e usa caminhos relativos (`base: './'`) com roteamento
 hash, então funciona em qualquer hospedagem — inclusive em subpasta — sem
 configuração de servidor.
 
-Há um workflow do GitHub Actions em `.github/workflows/deploy.yml` que publica no
-GitHub Pages a cada push na branch padrão. Para ativar, vá em
-**Settings → Pages → Source: GitHub Actions** no repositório.
+### GitHub Pages
+
+Há um workflow em `.github/workflows/deploy.yml` que publica a cada push na
+branch padrão. Antes do primeiro deploy é preciso ativar o Pages uma vez:
+
+**Settings → Pages → Source: GitHub Actions**
+
+Esse passo não pode ser automatizado: criar o site do Pages exige permissão de
+administrador do repositório, que o token do Actions não tem (`Resource not
+accessible by integration`). Depois de ativado, todo push publica sozinho.
+
+O site fica em `https://<usuário>.github.io/<repositório>/`.
+
+### Arquivo único
+
+`npm run build:single` gera **um** `growth-os.html` com JS e CSS embutidos —
+cerca de 1 MB. Ele abre com duplo clique, sem servidor e sem internet, e serve
+para enviar por e-mail, guardar em pendrive ou publicar onde só cabe uma página.
+
+O custo é perder a divisão por rota: o arquivo único carrega o acervo inteiro de
+uma vez. Para uso na web, prefira `npm run build`.
 
 ## Seus dados
 
