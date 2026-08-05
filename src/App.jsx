@@ -3,7 +3,7 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
 
 // A Home é carregada junto com o app; o resto entra sob demanda para que a
-// primeira tela não precise baixar as 30 aulas, os 18 temas e os 32 casos.
+// primeira tela não precise baixar as 30 aulas, os 18 temas e os 33 casos.
 import Home from './pages/Home.jsx'
 
 const Trilha = lazy(() => import('./pages/Trilha.jsx'))

@@ -15,12 +15,12 @@ infoproduto, serviço B2B ou negócio local. Tudo em português.
 | **Temas específicos** | **18 aprofundamentos** por modelo de negócio e por disciplina |
 | **Testes** | **7 provas, 72 questões** com explicação em todas as alternativas |
 | **Exercícios** | **15 exercícios** aplicados ao seu negócio, com modelo de resposta |
-| **Casos de sucesso** | **32 casos** destrinchados até o princípio replicável |
+| **Casos de sucesso** | **33 casos** destrinchados até o princípio replicável |
 | **Diagnóstico de growth** | **9 dimensões, 45 perguntas** → score, gargalo e plano 30/60/90 |
-| **Criador de hipóteses** | ICE/RICE/PXL, **~100 ideias de experimento** e backlog com aprendizado |
-| **Sistema de KPIs** | **60 indicadores**, 7 painéis por modelo de negócio e 5 calculadoras |
+| **Criador de hipóteses** | ICE/RICE/PXL, **102 ideias de experimento** e backlog com aprendizado |
+| **Sistema de KPIs** | **61 indicadores**, 7 painéis por modelo de negócio e 5 calculadoras |
 | **Biblioteca** | **16 materiais**: playbooks e checklists (PDF) e planilhas (CSV) |
-| **Glossário** | **120 termos** de growth explicados sem jargão |
+| **Glossário** | **125 termos** de growth explicados sem jargão |
 
 A ordem da trilha é deliberada: ela ensina a diagnosticar antes de adquirir e a
 reter antes de escalar — porque atacar o funil na ordem em que ele é desenhado

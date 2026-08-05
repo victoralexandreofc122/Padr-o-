@@ -654,6 +654,360 @@ export const KPIS = [
       'Ter o evento não é o mesmo que ter o evento correto. Valide manualmente uma amostra antes de confiar.',
     modelos: ['saas', 'ecommerce', 'app', 'marketplace'],
   },
+  {
+    id: 'tempo-ciclo-experimento',
+    nome: 'Tempo de ciclo do experimento',
+    sigla: null,
+    categoria: 'produto',
+    unidade: 'num',
+    definicao:
+      'Dias entre a hipótese entrar no backlog e a decisão ser tomada com o resultado.',
+    formula: 'Ciclo = Média(data da decisão − data de entrada da hipótese)',
+    comoMedir: 'A partir do backlog, considerando apenas experimentos concluídos.',
+    referencia:
+      'Reduzir esse tempo aumenta o número de ciclos por ano com o mesmo time — é a alavanca mais direta de velocidade de aprendizado.',
+    armadilha:
+      'Reduzir o ciclo cortando a duração mínima do teste produz falsos vencedores. Corte a espera, não o teste.',
+    modelos: ['saas', 'ecommerce', 'app', 'marketplace'],
+  },
+
+  /* ------------------------------------------------------ AQUISIÇÃO (extras) */
+  {
+    id: 'ctr',
+    nome: 'Taxa de cliques',
+    sigla: 'CTR',
+    categoria: 'aquisicao',
+    unidade: 'pct',
+    definicao: 'Percentual de quem viu o anúncio ou o resultado e clicou.',
+    formula: 'CTR = (Cliques ÷ Impressões) × 100',
+    comoMedir: 'Por criativo, por público e por posicionamento.',
+    referencia:
+      'Serve para comparar criativos entre si dentro da mesma campanha, não para comparar canais diferentes.',
+    armadilha:
+      'CTR alto com conversão baixa costuma indicar promessa exagerada no anúncio — você paga por clique de quem se sentiu enganado.',
+    modelos: ['ecommerce', 'saas', 'infoproduto', 'app'],
+  },
+  {
+    id: 'cpm',
+    nome: 'Custo por mil impressões',
+    sigla: 'CPM',
+    categoria: 'aquisicao',
+    unidade: 'moeda',
+    definicao: 'Quanto custa exibir o anúncio mil vezes.',
+    formula: 'CPM = (Investimento ÷ Impressões) × 1.000',
+    comoMedir: 'Por plataforma, público e período.',
+    referencia:
+      'Sobe em datas de alta concorrência (fim de ano, grandes promoções). Compare com o mesmo período do ano anterior.',
+    armadilha:
+      'CPM baixo pode significar público de baixa qualidade ou posicionamento ruim. É custo de mídia, não de resultado.',
+    modelos: ['ecommerce', 'app', 'infoproduto'],
+  },
+  {
+    id: 'cpc',
+    nome: 'Custo por clique',
+    sigla: 'CPC',
+    categoria: 'aquisicao',
+    unidade: 'moeda',
+    definicao: 'Quanto custa cada clique no anúncio.',
+    formula: 'CPC = Investimento ÷ Cliques',
+    comoMedir: 'Por campanha e por termo, quando houver busca paga.',
+    referencia:
+      'O CPC aceitável depende da sua taxa de conversão e da margem: CPC alto com conversão alta pode ser mais barato que o contrário.',
+    armadilha:
+      'Otimizar CPC isoladamente leva a público mais barato e menos propenso a comprar.',
+    modelos: ['ecommerce', 'saas', 'servico'],
+  },
+  {
+    id: 'taxa-qualificacao-lead',
+    nome: 'Taxa de qualificação de leads',
+    sigla: null,
+    categoria: 'aquisicao',
+    unidade: 'pct',
+    definicao:
+      'Percentual dos leads gerados que o time de vendas considera oportunidade real.',
+    formula: 'Qualificação = (Leads qualificados ÷ Leads gerados) × 100',
+    comoMedir: 'Com critério de qualificação escrito e aplicado de forma consistente.',
+    referencia:
+      'É a contra-métrica obrigatória de qualquer teste que aumente o volume de leads.',
+    armadilha:
+      'Se o critério de qualificação for subjetivo, a métrica vira opinião do vendedor sobre o próprio trabalho.',
+    modelos: ['saas', 'servico'],
+  },
+  {
+    id: 'custo-por-reuniao',
+    nome: 'Custo por reunião qualificada',
+    sigla: null,
+    categoria: 'aquisicao',
+    unidade: 'moeda',
+    definicao:
+      'Quanto custa cada reunião realizada com uma oportunidade real, em operações de vendas ativas.',
+    formula: 'Custo = (Custo total da operação de prospecção) ÷ Reuniões qualificadas',
+    comoMedir: 'Inclua salários, encargos, ferramentas e listas.',
+    referencia:
+      'Multiplicado pelo inverso da taxa de fechamento, dá o CAC de outbound. É a conta que decide se o canal cabe no seu ticket.',
+    armadilha:
+      'Contar reuniões agendadas em vez de realizadas infla o número e esconde a taxa de ausência.',
+    modelos: ['saas', 'servico'],
+  },
+  {
+    id: 'participacao-canal',
+    nome: 'Participação do maior canal',
+    sigla: null,
+    categoria: 'aquisicao',
+    unidade: 'pct',
+    definicao:
+      'Percentual das aquisições que vem do canal mais relevante — indicador de risco de concentração.',
+    formula: '% = (Clientes do maior canal ÷ Clientes totais) × 100',
+    comoMedir: 'Mensalmente, com atribuição preservada até a venda.',
+    referencia:
+      'Acima de 70% é risco estrutural: uma mudança de algoritmo ou de política pode cortar o crescimento sem aviso.',
+    armadilha:
+      'Diversificar cedo demais também custa caro. O ponto é começar a construir o segundo canal antes de precisar dele.',
+    modelos: ['saas', 'ecommerce', 'marketplace', 'infoproduto'],
+  },
+
+  /* ------------------------------------------------------- ATIVAÇÃO (extras) */
+  {
+    id: 'conclusao-cadastro',
+    nome: 'Conclusão do cadastro',
+    sigla: null,
+    categoria: 'ativacao',
+    unidade: 'pct',
+    definicao: 'Percentual de quem inicia o cadastro e chega a concluí-lo.',
+    formula: 'Conclusão = (Cadastros concluídos ÷ Cadastros iniciados) × 100',
+    comoMedir: 'Campo a campo, para achar exatamente onde a pessoa desiste.',
+    referencia:
+      'Cada campo adicional custa conversão. Formulários acima de 5 campos costumam perder metade do público.',
+    armadilha:
+      'Aumentar essa taxa removendo campos necessários transfere o problema para a qualificação.',
+    modelos: ['saas', 'app', 'servico', 'fintech'],
+  },
+  {
+    id: 'taxa-convite-colega',
+    nome: 'Contas que convidam colegas',
+    sigla: null,
+    categoria: 'ativacao',
+    unidade: 'pct',
+    definicao:
+      'Percentual das contas novas que trazem ao menos mais uma pessoa na primeira semana.',
+    formula: '% = (Contas com 2+ usuários ÷ Contas novas) × 100',
+    comoMedir: 'Por coorte de entrada, na janela dos primeiros 7 dias.',
+    referencia:
+      'Em produtos colaborativos, é um dos preditores mais fortes de retenção — contas de usuário único têm churn muito maior.',
+    armadilha:
+      'Forçar o convite antes de a pessoa perceber valor gera convite ignorado e desgaste da relação dela com os contatos.',
+    modelos: ['saas'],
+  },
+  {
+    id: 'taxa-integracao',
+    nome: 'Contas que integram outra ferramenta',
+    sigla: null,
+    categoria: 'ativacao',
+    unidade: 'pct',
+    definicao:
+      'Percentual das contas que conectam o produto a alguma ferramenta que já usam.',
+    formula: '% = (Contas com 1+ integração ÷ Contas ativas) × 100',
+    comoMedir: 'Considerando apenas integrações que passaram a ser usadas de fato.',
+    referencia:
+      'Integração é sinal forte de intenção de permanência e aumenta muito o custo de troca.',
+    armadilha:
+      'Contar integrações configuradas e abandonadas infla a métrica e esconde o problema.',
+    modelos: ['saas'],
+  },
+
+  /* ------------------------------------------------------- RETENÇÃO (extras) */
+  {
+    id: 'tempo-vida-cliente',
+    nome: 'Tempo de vida do cliente',
+    sigla: null,
+    categoria: 'retencao',
+    unidade: 'num',
+    definicao: 'Quantos meses, em média, o cliente permanece pagando.',
+    formula: 'Tempo de vida (meses) = 1 ÷ churn mensal',
+    comoMedir:
+      'Use o churn de uma janela estável. Para bases jovens, o cálculo superestima — as coortes ainda não envelheceram.',
+    referencia:
+      'É o multiplicador do LTV: dobrar o tempo de vida dobra quanto você pode pagar por cliente.',
+    armadilha:
+      'Com churn muito baixo, a fórmula produz tempos irreais (churn de 0,5% daria 200 meses). Limite o horizonte a algo defensável.',
+    modelos: ['saas', 'fintech', 'servico'],
+  },
+  {
+    id: 'taxa-reativacao',
+    nome: 'Taxa de reativação',
+    sigla: null,
+    categoria: 'retencao',
+    unidade: 'pct',
+    definicao: 'Percentual dos clientes perdidos que voltam a ser ativos.',
+    formula: 'Reativação = (Clientes reativados ÷ Clientes perdidos) × 100',
+    comoMedir: 'Em janelas definidas (30, 90, 180 dias após a saída).',
+    referencia:
+      'Reativar costuma custar bem menos que adquirir — a pessoa já conhece o produto e já confiou uma vez.',
+    armadilha:
+      'Reativação comprada com desconto agressivo tende a gerar um segundo cancelamento rápido.',
+    modelos: ['saas', 'ecommerce', 'app'],
+  },
+  {
+    id: 'retencao-por-canal',
+    nome: 'Retenção por canal de aquisição',
+    sigla: null,
+    categoria: 'retencao',
+    unidade: 'pct',
+    definicao:
+      'Retenção em 90 dias segmentada pela origem do cliente.',
+    formula: 'Retenção do canal = (Ativos em D90 do canal ÷ Entrantes do canal) × 100',
+    comoMedir: 'Exige que a origem esteja preservada do primeiro toque até a venda.',
+    referencia:
+      'É a métrica que revela o canal barato que traz cliente que não fica — e que por isso é o mais caro de todos.',
+    armadilha:
+      'Comparar canais com volumes muito diferentes exige cautela: canais pequenos oscilam muito.',
+    modelos: ['saas', 'ecommerce', 'app', 'fintech'],
+  },
+
+  /* --------------------------------------------------------- RECEITA (extras) */
+  {
+    id: 'arppu',
+    nome: 'Receita média por usuário pagante',
+    sigla: 'ARPPU',
+    categoria: 'receita',
+    unidade: 'moeda',
+    definicao: 'Quanto cada usuário que paga gera de receita no período.',
+    formula: 'ARPPU = Receita ÷ Usuários pagantes',
+    comoMedir: 'Compare com o ARPU: a diferença mostra o potencial de conversão da base gratuita.',
+    referencia:
+      'Em freemium, ARPPU alto e ARPU baixo indicam que o produto monetiza bem quem converte — o gargalo está na conversão.',
+    armadilha:
+      'ARPPU pode subir apenas porque os pagantes menores cancelaram. Olhe junto com o número de pagantes.',
+    modelos: ['saas', 'app', 'fintech'],
+  },
+  {
+    id: 'mrr-expansao',
+    nome: 'MRR de expansão',
+    sigla: null,
+    categoria: 'receita',
+    unidade: 'moeda',
+    definicao:
+      'Receita recorrente adicional vinda de clientes que já estavam na base.',
+    formula: 'Expansão = Σ (aumentos de plano, assentos e volume no período)',
+    comoMedir: 'Separado de receita nova; é o componente que leva o NRR acima de 100%.',
+    referencia:
+      'Em SaaS maduro, uma parcela relevante do crescimento vem daqui — e sem custo de aquisição.',
+    armadilha:
+      'Expansão concentrada em poucos contratos grandes esconde fragilidade. Olhe a distribuição.',
+    modelos: ['saas', 'fintech'],
+  },
+  {
+    id: 'taxa-upgrade',
+    nome: 'Taxa de upgrade',
+    sigla: null,
+    categoria: 'receita',
+    unidade: 'pct',
+    definicao: 'Percentual dos clientes que sobem de plano em um período.',
+    formula: 'Upgrade = (Clientes que subiram de plano ÷ Clientes ativos) × 100',
+    comoMedir: 'Mensal, por plano de origem — o caminho de upgrade não é igual para todos.',
+    referencia:
+      'Taxa baixa costuma indicar que o limite do plano está mal colocado, não que falta vontade de pagar.',
+    armadilha:
+      'Contar upgrades forçados por mudança de tabela não mede comportamento do cliente.',
+    modelos: ['saas', 'fintech'],
+  },
+  {
+    id: 'itens-por-pedido',
+    nome: 'Itens por pedido',
+    sigla: null,
+    categoria: 'receita',
+    unidade: 'num',
+    definicao: 'Quantidade média de produtos em cada pedido.',
+    formula: 'Itens por pedido = Itens vendidos ÷ Pedidos',
+    comoMedir: 'Por categoria e por origem de tráfego.',
+    referencia:
+      'É a alavanca mais rápida de ticket médio: kit, produto complementar e frete grátis a partir de um valor.',
+    armadilha:
+      'Subir itens por pedido com desconto no combo pode reduzir a margem total do pedido.',
+    modelos: ['ecommerce', 'marketplace'],
+  },
+
+  /* ------------------------------------------------------- INDICAÇÃO (extras) */
+  {
+    id: 'convites-por-usuario',
+    nome: 'Convites por usuário',
+    sigla: null,
+    categoria: 'indicacao',
+    unidade: 'num',
+    definicao: 'Quantos convites cada usuário envia, em média, por ciclo.',
+    formula: 'Convites por usuário = Convites enviados ÷ Usuários ativos',
+    comoMedir: 'Por coorte e por período do ciclo viral, nunca acumulado.',
+    referencia:
+      'É um dos dois fatores do fator K. Mexer nele costuma ser mais fácil do que mexer na conversão do convite.',
+    armadilha:
+      'Aumentar convites por usuário derrubando a conversão não muda o K — e desgasta a relação do usuário com seus contatos.',
+    modelos: ['app', 'saas'],
+  },
+  {
+    id: 'conversao-convite',
+    nome: 'Conversão do convite',
+    sigla: null,
+    categoria: 'indicacao',
+    unidade: 'pct',
+    definicao: 'Percentual dos convites enviados que se transformam em novo usuário.',
+    formula: 'Conversão = (Convites aceitos ÷ Convites enviados) × 100',
+    comoMedir: 'Com link rastreável por pessoa que indicou.',
+    referencia:
+      'Conversão baixa costuma apontar atrito na página de destino do convite, não falta de interesse.',
+    armadilha:
+      'Contar como convite aceito quem já era usuário infla a métrica e distorce o fator K.',
+    modelos: ['app', 'saas', 'ecommerce'],
+  },
+
+  /* ------------------------------------------------------ FINANCEIRO (extras) */
+  {
+    id: 'margem-bruta',
+    nome: 'Margem bruta',
+    sigla: null,
+    categoria: 'financeiro',
+    unidade: 'pct',
+    definicao:
+      'O que sobra da receita depois do custo direto de entregar o produto ou serviço.',
+    formula: 'Margem bruta = ((Receita − custo de entrega) ÷ Receita) × 100',
+    comoMedir:
+      'Em software, inclua infraestrutura, suporte e taxas de pagamento. Em serviço, inclua as horas do time de entrega.',
+    referencia:
+      'É o multiplicador do LTV. Calcular LTV sem ela é o erro mais caro em growth.',
+    armadilha:
+      'Deixar suporte e infraestrutura de fora infla a margem e leva a pagar demais por cliente.',
+    modelos: ['saas', 'ecommerce', 'servico', 'fintech'],
+  },
+  {
+    id: 'custo-servir',
+    nome: 'Custo de servir por cliente',
+    sigla: null,
+    categoria: 'financeiro',
+    unidade: 'moeda',
+    definicao:
+      'Quanto custa manter um cliente em operação: suporte, infraestrutura e sucesso do cliente.',
+    formula: 'Custo de servir = (Custos de operação e suporte) ÷ Clientes ativos',
+    comoMedir: 'Por faixa de plano — clientes pequenos costumam custar quase o mesmo que grandes.',
+    referencia:
+      'Em planos de ticket baixo, o custo de servir pode consumir toda a margem sem que ninguém perceba.',
+    armadilha:
+      'Ignorar essa conta faz o plano de entrada parecer lucrativo quando ele está subsidiando a operação.',
+    modelos: ['saas', 'fintech', 'servico'],
+  },
+  {
+    id: 'runway',
+    nome: 'Meses de caixa (runway)',
+    sigla: null,
+    categoria: 'financeiro',
+    unidade: 'meses',
+    definicao: 'Por quantos meses o caixa atual sustenta a operação no ritmo de queima atual.',
+    formula: 'Runway = Caixa disponível ÷ Queima líquida mensal',
+    comoMedir: 'Com a média de queima dos últimos 3 meses, não do último mês isolado.',
+    referencia:
+      'É o número que define quanto payback você pode tolerar: com caixa curto, payback longo é inviável mesmo com LTV/CAC bom.',
+    armadilha:
+      'Runway calculado com o melhor mês recente cria falsa segurança. Use a média e simule cenários.',
+    modelos: ['saas', 'ecommerce', 'marketplace', 'fintech'],
+  },
 ]
 
 export const KPIS_POR_ID = Object.fromEntries(KPIS.map((k) => [k.id, k]))

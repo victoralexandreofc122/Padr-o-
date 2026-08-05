@@ -98,6 +98,34 @@ export const IDEIAS_EXPERIMENTO = [
   e('indicacao', 'Testar página de destino específica para quem chega por indicação', 1),
   e('indicacao', 'Tornar público (com consentimento) o conteúdo criado pelos usuários, para indexação', 3, ['organico']),
   e('indicacao', 'Criar programa de afiliados com comissão recorrente', 3, ['parceria']),
+  e('indicacao', 'Pedir indicação na ligação de acompanhamento do primeiro mês', 1, ['vendas']),
+  e('indicacao', 'Exibir quantas pessoas o cliente já indicou e o que ganhou com isso', 2),
+  e('indicacao', 'Testar prêmio de status ou acesso exclusivo em vez de desconto', 2),
+  e('indicacao', 'Facilitar o compartilhamento no canal que o público realmente usa', 1),
+
+  /* ---------------------------------------------------- AQUISIÇÃO (extras) */
+  e('aquisicao', 'Criar página específica para cada bairro ou cidade atendida', 2, ['organico']),
+  e('aquisicao', 'Publicar estudo de caso detalhado de um cliente do mesmo setor do público-alvo', 2, ['conteudo']),
+  e('aquisicao', 'Testar oferta de diagnóstico pago de baixo valor como porta de entrada', 2, ['vendas']),
+  e('aquisicao', 'Responder publicamente as dúvidas mais comuns em comunidades do nicho', 1, ['comunidade']),
+  e('aquisicao', 'Criar programa de indicação para parceiros que atendem o mesmo cliente', 2, ['parceria']),
+  e('aquisicao', 'Testar primeira linha da abordagem de prospecção com contexto específico da empresa', 1, ['vendas']),
+  e('aquisicao', 'Segmentar a lista de prospecção por sinal de contexto (contratou, expandiu, trocou de sistema)', 2, ['vendas']),
+
+  /* ----------------------------------------------------- ATIVAÇÃO (extras) */
+  e('ativacao', 'Perguntar o objetivo no primeiro acesso e adaptar o caminho conforme a resposta', 3),
+  e('ativacao', 'Reduzir o número de permissões pedidas antes da primeira experiência de valor', 1),
+  e('ativacao', 'Comemorar o primeiro sucesso com um marco visível dentro do produto', 1),
+
+  /* ----------------------------------------------------- RETENÇÃO (extras) */
+  e('retencao', 'Enviar resumo periódico mostrando o valor gerado no período', 2, ['email']),
+  e('retencao', 'Criar lista semanal de contas em risco a partir de sinais de queda de uso', 2),
+  e('retencao', 'Testar página simples de atualização de cartão sem exigir login completo', 2),
+
+  /* ------------------------------------------------------ RECEITA (extras) */
+  e('receita', 'Criar plano âncora acima do principal para reposicionar a percepção de preço', 2),
+  e('receita', 'Oferecer upgrade no momento exato em que o cliente atinge o limite do plano', 2),
+  e('receita', 'Testar cobrança por resultado em vez de por assento em um segmento piloto', 3, ['vendas']),
 ]
 
 export const ETAPAS_EXPERIMENTO = [
