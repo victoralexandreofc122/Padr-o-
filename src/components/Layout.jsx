@@ -1,7 +1,10 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useTema } from '../lib/tema.js'
-import BuscaGlobal from './BuscaGlobal.jsx'
+
+// A busca precisa do índice de todo o conteúdo; carregar sob demanda evita
+// baixar aulas, temas e casos antes de o usuário abrir a busca.
+const BuscaGlobal = lazy(() => import('./BuscaGlobal.jsx'))
 import {
   IconBusca,
   IconLogo,
@@ -137,7 +140,11 @@ export default function Layout({ children }) {
         </div>
       )}
 
-      {buscaAberta && <BuscaGlobal aoFechar={() => setBuscaAberta(false)} />}
+      {buscaAberta && (
+        <Suspense fallback={null}>
+          <BuscaGlobal aoFechar={() => setBuscaAberta(false)} />
+        </Suspense>
+      )}
 
       <main className="app-main" id="conteudo">
         {children}

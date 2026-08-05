@@ -110,6 +110,24 @@
     color: #666;
   }
 
+  /* O cabeçalho do documento já traz título e contexto: esconde a versão de
+     tela para o PDF não começar com o mesmo título duas vezes. */
+  .print-head ~ .page-head .page-eyebrow,
+  .print-head ~ .page-head .page-title,
+  .print-head ~ .case-hero .case-empresa,
+  .print-head ~ * .page-eyebrow,
+  .print-head ~ * .page-title {
+    display: none;
+  }
+
+  .print-head ~ .page-head,
+  .print-head ~ .case-hero {
+    border: none;
+    padding: 0 0 6pt;
+    margin-bottom: 10pt;
+    background: none !important;
+  }
+
   /* --- Tipografia do documento --- */
   h1 {
     font-size: 17pt;

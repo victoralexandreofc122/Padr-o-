@@ -11,16 +11,20 @@ infoproduto, serviço B2B ou negócio local. Tudo em português.
 
 | Módulo | O que faz |
 | --- | --- |
-| **Trilha guiada** | 6 etapas e 30 aulas em ordem deliberada, com progresso salvo |
-| **Temas específicos** | Aprofundamentos por modelo de negócio e por disciplina |
-| **Testes** | Quizzes com explicação em todas as alternativas, nota e histórico |
-| **Exercícios** | Prática aplicada ao seu negócio, com modelo de resposta |
-| **Casos de sucesso** | Casos reais destrinchados até o princípio replicável |
-| **Diagnóstico de growth** | 9 dimensões, score de maturidade, gargalo e plano 30/60/90 |
-| **Criador de hipóteses** | Hipóteses testáveis, priorização ICE/RICE/PXL e backlog |
-| **Sistema de KPIs** | Biblioteca de indicadores, painéis prontos e calculadoras |
-| **Biblioteca** | Playbooks, checklists, templates (PDF) e planilhas (CSV) |
-| **Glossário** | Termos de growth explicados sem jargão |
+| **Trilha guiada** | **30 aulas** em 6 etapas, em ordem deliberada, com progresso salvo |
+| **Temas específicos** | **18 aprofundamentos** por modelo de negócio e por disciplina |
+| **Testes** | **7 provas, 72 questões** com explicação em todas as alternativas |
+| **Exercícios** | **15 exercícios** aplicados ao seu negócio, com modelo de resposta |
+| **Casos de sucesso** | **32 casos** destrinchados até o princípio replicável |
+| **Diagnóstico de growth** | **9 dimensões, 45 perguntas** → score, gargalo e plano 30/60/90 |
+| **Criador de hipóteses** | ICE/RICE/PXL, **~100 ideias de experimento** e backlog com aprendizado |
+| **Sistema de KPIs** | **60 indicadores**, 7 painéis por modelo de negócio e 5 calculadoras |
+| **Biblioteca** | **16 materiais**: playbooks e checklists (PDF) e planilhas (CSV) |
+| **Glossário** | **120 termos** de growth explicados sem jargão |
+
+A ordem da trilha é deliberada: ela ensina a diagnosticar antes de adquirir e a
+reter antes de escalar — porque atacar o funil na ordem em que ele é desenhado
+é o erro mais caro e mais comum em growth.
 
 ## Como rodar
 
@@ -83,5 +87,10 @@ src/
 ## Tecnologia
 
 React + Vite, sem framework de UI, sem biblioteca de gráficos e sem biblioteca de
-PDF. Gráficos são SVG escritos à mão; o "Baixar PDF" usa a impressão do navegador
-com folha de estilo A4 dedicada. Menos dependências, menos coisa quebrando.
+PDF — apenas `react`, `react-dom` e `react-router-dom` em runtime. Gráficos são
+SVG escritos à mão; o "Baixar PDF" usa a impressão do navegador com folha de
+estilo A4 dedicada. Menos dependências, menos coisa quebrando.
+
+As rotas e a busca são carregadas sob demanda, então a primeira tela baixa cerca
+de **63 KB** (gzip) em vez do acervo inteiro; aulas, casos e KPIs entram conforme
+você navega.

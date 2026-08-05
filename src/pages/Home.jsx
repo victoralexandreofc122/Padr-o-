@@ -1,16 +1,13 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useProgresso } from '../lib/progresso.js'
-import { AULAS, getAula } from '../content/aulas/index.js'
-import { TEMAS } from '../content/temas/index.js'
-import { CASOS } from '../content/casos.js'
-import { KPIS } from '../content/kpis.js'
-import { MATERIAIS } from '../content/materiais.js'
 import { ETAPAS, ETAPAS_POR_ID, TOTAL_AULAS } from '../content/trilha.js'
 import { KEYS, useStored } from '../lib/storage.js'
 import { nivelMaturidade } from '../lib/scoring.js'
 import {
   IconAlvo,
   IconBanco,
+  IconCaneta,
   IconEstetoscopio,
   IconGrafico,
   IconLampada,
@@ -18,7 +15,6 @@ import {
   IconPasta,
   IconProva,
   IconSeta,
-  IconCaneta,
 } from '../components/Icons.jsx'
 
 const MODULOS = [
@@ -87,14 +83,50 @@ const MODULOS = [
   },
 ]
 
+/**
+ * O conteúdo (aulas, temas, casos…) é pesado e não precisa bloquear a primeira
+ * tela: a Home renderiza com o progresso salvo e completa os números depois.
+ */
+function useAcervo() {
+  const [acervo, setAcervo] = useState(null)
+
+  useEffect(() => {
+    let ativo = true
+    Promise.all([
+      import('../content/aulas/index.js'),
+      import('../content/temas/index.js'),
+      import('../content/casos.js'),
+      import('../content/kpis.js'),
+      import('../content/materiais.js'),
+    ]).then(([aulas, temas, casos, kpis, materiais]) => {
+      if (!ativo) return
+      setAcervo({
+        getAula: aulas.getAula,
+        aulas: aulas.AULAS.length,
+        temas: temas.TEMAS.length,
+        casos: casos.CASOS.length,
+        kpis: kpis.KPIS.length,
+        materiais: materiais.MATERIAIS.length,
+      })
+    })
+    return () => {
+      ativo = false
+    }
+  }, [])
+
+  return acervo
+}
+
 export default function Home() {
   const { pct, totalConcluidas, proximaAula, progressoEtapa } = useProgresso()
   const [diagnostico] = useStored(KEYS.diagnostico, null)
   const [hipoteses] = useStored(KEYS.hipoteses, [])
+  const acervo = useAcervo()
 
-  const aula = proximaAula ? getAula(proximaAula) : null
+  const aula = acervo && proximaAula ? acervo.getAula(proximaAula) : null
   const etapaDaProxima = aula ? ETAPAS_POR_ID[aula.etapa] : null
-  const nivel = diagnostico?.scoreGlobal != null ? nivelMaturidade(diagnostico.scoreGlobal) : null
+  const nivel =
+    diagnostico?.scoreGlobal != null ? nivelMaturidade(diagnostico.scoreGlobal) : null
   const backlogAberto = (hipoteses || []).filter(
     (h) => h.status === 'backlog' || h.status === 'rodando'
   ).length
@@ -161,11 +193,12 @@ export default function Home() {
 
         <div className="stat-tile">
           <div className="stat-valor">
-            {AULAS.length + TEMAS.length + CASOS.length}
+            {acervo ? acervo.aulas + acervo.temas + acervo.casos : '—'}
           </div>
           <div className="stat-rotulo">
-            Conteúdos: {AULAS.length} aulas, {TEMAS.length} temas, {CASOS.length}{' '}
-            casos
+            {acervo
+              ? `Conteúdos: ${acervo.aulas} aulas, ${acervo.temas} temas, ${acervo.casos} casos`
+              : 'Carregando acervo…'}
           </div>
         </div>
       </section>
@@ -258,18 +291,18 @@ export default function Home() {
         <h3 className="card-title">O que está incluído</h3>
         <div className="grid grid-4" style={{ marginTop: 'var(--sp-4)' }}>
           {[
-            [AULAS.length, 'aulas na trilha guiada'],
-            [TEMAS.length, 'temas específicos'],
-            [CASOS.length, 'casos de sucesso'],
-            [KPIS.length, 'KPIs documentados'],
-            [MATERIAIS.length, 'materiais para baixar'],
+            [acervo?.aulas, 'aulas na trilha guiada'],
+            [acervo?.temas, 'temas específicos'],
+            [acervo?.casos, 'casos de sucesso'],
+            [acervo?.kpis, 'KPIs documentados'],
+            [acervo?.materiais, 'materiais para baixar'],
             ['9', 'dimensões no diagnóstico'],
             ['3', 'métodos de priorização'],
             ['10+', 'calculadoras de growth'],
           ].map(([valor, rotulo]) => (
             <div key={rotulo}>
               <div className="stat-valor" style={{ fontSize: 'var(--fs-xl)' }}>
-                {valor}
+                {valor ?? '—'}
               </div>
               <div className="stat-rotulo">{rotulo}</div>
             </div>
