@@ -46,16 +46,23 @@ configuração de servidor.
 
 ### GitHub Pages
 
-Há um workflow em `.github/workflows/deploy.yml` que publica a cada push na
-branch padrão. Antes do primeiro deploy é preciso ativar o Pages uma vez:
+O site está no ar em **https://victoralexandreofc122.github.io/Padrao/**.
 
-**Settings → Pages → Source: GitHub Actions**
+O workflow `.github/workflows/deploy.yml` republica a cada push nas branches
+listadas no gatilho: build com Node 20, upload do `dist/` e `deploy-pages`.
 
-Esse passo não pode ser automatizado: criar o site do Pages exige permissão de
-administrador do repositório, que o token do Actions não tem (`Resource not
-accessible by integration`). Depois de ativado, todo push publica sozinho.
+Dois ajustes iniciais exigiram permissão de administrador e não podem ser feitos
+pelo token do Actions (`Resource not accessible by integration`):
 
-O site fica em `https://<usuário>.github.io/<repositório>/`.
+1. **Settings → Pages → Source: GitHub Actions** — cria o site do Pages.
+2. **Settings → Environments → github-pages → Deployment branches** — o ambiente
+   grava a branch padrão vigente quando o Pages é ativado e recusa qualquer
+   outra. Um deploy vindo de branch não autorizada falha em dois segundos, sem
+   executar nenhum passo e sem log — só a anotação do run explica o motivo.
+
+Por causa de (2), o gatilho do workflow inclui a branch de desenvolvimento além
+de `main`. Liberando `main` (ou "All branches") nessa tela, o gatilho pode voltar
+a ser apenas `[main, master]`.
 
 ### Arquivo único
 

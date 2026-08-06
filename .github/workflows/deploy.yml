@@ -2,7 +2,12 @@ name: Publicar no GitHub Pages
 
 on:
   push:
-    branches: [main, master]
+    # A branch de desenvolvimento está aqui porque o ambiente github-pages só
+    # autoriza deploy a partir dela — foi a branch padrão no momento em que o
+    # Pages foi ativado, e a regra ficou gravada. Liberando main em
+    # Settings → Environments → github-pages → Deployment branches,
+    # esta linha pode voltar a ser só [main, master].
+    branches: [main, master, claude/growth-marketing-educational-site-1e3lg5]
   workflow_dispatch:
 
 permissions:
@@ -31,8 +36,6 @@ jobs:
       - name: Gerar build
         run: npm run build
 
-      # enablement: true cria o site do Pages na primeira execução, evitando
-      # ter que habilitá-lo à mão em Settings antes do primeiro deploy.
       - uses: actions/configure-pages@v5
         with:
           enablement: true
