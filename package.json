@@ -3,12 +3,13 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Growth OS — manual educativo e sistema de execucao de Growth Marketing",
+  "description": "Growth OS (manual de Growth Marketing) e Custos & Preco (calculadora de custo e precificacao) — dois sites estaticos no mesmo build",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "build:single": "vite build --config vite.config.single.js && node scripts/inline-single.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "verificar": "node scripts/verificar-custos.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

@@ -7,7 +7,11 @@ on:
     # Pages foi ativado, e a regra ficou gravada. Liberando main em
     # Settings → Environments → github-pages → Deployment branches,
     # esta linha pode voltar a ser só [main, master].
-    branches: [main, master, claude/growth-marketing-educational-site-1e3lg5]
+    branches:
+      - main
+      - master
+      - claude/growth-marketing-educational-site-1e3lg5
+      - claude/cost-pricing-calculator-pq6ngu
   workflow_dispatch:
 
 permissions:
