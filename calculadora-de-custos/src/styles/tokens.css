@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Custos & Preco — Design tokens
+   Tema escuro por padrao, tema claro via [data-theme="light"].
+   ========================================================================== */
+
+:root {
+  /* --- Superficies --- */
+  --bg: #0a0f1c;
+  --bg-soft: #0e1526;
+  --surface: #131c31;
+  --surface-2: #18233c;
+  --surface-3: #1f2c49;
+  --overlay: rgba(6, 10, 20, 0.72);
+
+  /* --- Texto --- */
+  --text: #e8edf7;
+  --text-soft: #b3bfd6;
+  --text-mute: #7d8aa5;
+  --text-invert: #0a0f1c;
+
+  /* --- Bordas --- */
+  --border: #223050;
+  --border-soft: #1a2540;
+  --border-strong: #2e4068;
+
+  /* --- Marca --- */
+  --brand: #4ade80;
+  --brand-strong: #22c55e;
+  --brand-soft: rgba(74, 222, 128, 0.14);
+  --brand-text: #86efac;
+
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.14);
+  --accent-text: #93c5fd;
+
+  /* --- Semantica --- */
+  --ok: #4ade80;
+  --ok-soft: rgba(74, 222, 128, 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --info: #60a5fa;
+  --info-soft: rgba(96, 165, 250, 0.14);
+  --purple: #c084fc;
+  --purple-soft: rgba(192, 132, 252, 0.14);
+
+  /* --- Serie de dados (graficos) — ordem de uso --- */
+  --series-1: #4ade80;
+  --series-2: #60a5fa;
+  --series-3: #fbbf24;
+  --series-4: #c084fc;
+  --series-5: #f87171;
+  --series-6: #2dd4bf;
+  --grid: rgba(255, 255, 255, 0.08);
+  --axis: #7d8aa5;
+
+  /* --- Tipografia --- */
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas,
+    'Liberation Mono', monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-base: 0.9375rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.75rem;
+  --fs-3xl: 2.25rem;
+  --fs-4xl: 3rem;
+
+  /* --- Espacamento --- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+
+  /* --- Raio e sombra --- */
+  --r-sm: 6px;
+  --r: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+  --r-full: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.45);
+
+  /* --- Layout --- */
+  --nav-h: 60px;
+  --sidebar-w: 268px;
+  --content-max: 1180px;
+  --reading-max: 760px;
+
+  --t-fast: 120ms ease;
+  --t: 200ms ease;
+}
+
+[data-theme='light'] {
+  --bg: #f6f8fc;
+  --bg-soft: #eef2f9;
+  --surface: #ffffff;
+  --surface-2: #f4f7fc;
+  --surface-3: #e8eef8;
+  --overlay: rgba(15, 23, 42, 0.42);
+
+  --text: #101828;
+  --text-soft: #475467;
+  --text-mute: #667085;
+  --text-invert: #ffffff;
+
+  --border: #dde3ee;
+  --border-soft: #e9edf5;
+  --border-strong: #c4cddd;
+
+  --brand: #15803d;
+  --brand-strong: #166534;
+  --brand-soft: rgba(21, 128, 61, 0.1);
+  --brand-text: #15803d;
+
+  --accent: #1d4ed8;
+  --accent-soft: rgba(29, 78, 216, 0.1);
+  --accent-text: #1d4ed8;
+
+  --ok: #15803d;
+  --ok-soft: rgba(21, 128, 61, 0.1);
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.1);
+  --danger: #b91c1c;
+  --danger-soft: rgba(185, 28, 28, 0.1);
+  --info: #1d4ed8;
+  --info-soft: rgba(29, 78, 216, 0.1);
+  --purple: #7e22ce;
+  --purple-soft: rgba(126, 34, 206, 0.1);
+
+  --series-1: #15803d;
+  --series-2: #1d4ed8;
+  --series-3: #b45309;
+  --series-4: #7e22ce;
+  --series-5: #b91c1c;
+  --series-6: #0f766e;
+  --grid: rgba(16, 24, 40, 0.08);
+  --axis: #667085;
+
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow: 0 4px 16px rgba(16, 24, 40, 0.08);
+  --shadow-lg: 0 16px 48px rgba(16, 24, 40, 0.14);
+}

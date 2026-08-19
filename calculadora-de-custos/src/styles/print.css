@@ -1,0 +1,264 @@
+/* ==========================================================================
+   Custos & Preco — Layout de impressao / "Baixar PDF"
+   O botao PrintButton adiciona .printing no <body> e chama window.print().
+   Tudo fora de [data-printable] some; o conteudo vira documento A4.
+   ========================================================================== */
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 14mm 18mm;
+  }
+
+  :root,
+  [data-theme='dark'],
+  [data-theme='light'] {
+    --bg: #ffffff;
+    --bg-soft: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f6f7f9;
+    --surface-3: #eef0f4;
+    --text: #000000;
+    --text-soft: #2a2a2a;
+    --text-mute: #555555;
+    --border: #cccccc;
+    --border-soft: #dddddd;
+    --border-strong: #999999;
+    --brand: #147a3c;
+    --brand-text: #10632f;
+    --accent: #1747a8;
+    --accent-text: #123a8a;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+
+  /* --- Some tudo que nao e o documento --- */
+  .nav,
+  .footer,
+  .sidebar,
+  .mobile-menu,
+  .search-overlay,
+  .no-print,
+  .pill-nav,
+  .crumbs,
+  .btn,
+  .icon-btn,
+  .skip-link {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block;
+  }
+
+  .app-main {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .with-sidebar {
+    display: block;
+  }
+
+  /* --- Modo impressao focada: so o bloco marcado --- */
+  body.printing [data-printable='false'] {
+    display: none !important;
+  }
+
+  /* --- Cabecalho do documento impresso --- */
+  .print-head {
+    display: block;
+    border-bottom: 2px solid #000;
+    padding-bottom: 6pt;
+    margin-bottom: 14pt;
+  }
+  .print-head-brand {
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #147a3c;
+  }
+  .print-head-title {
+    font-size: 19pt;
+    font-weight: 700;
+    margin: 4pt 0 2pt;
+    line-height: 1.2;
+  }
+  .print-head-meta {
+    font-size: 8.5pt;
+    color: #555;
+  }
+
+  .print-foot {
+    display: block;
+    margin-top: 16pt;
+    padding-top: 6pt;
+    border-top: 1px solid #ccc;
+    font-size: 8pt;
+    color: #666;
+  }
+
+  /* O cabeçalho do documento já traz título e contexto: esconde a versão de
+     tela para o PDF não começar com o mesmo título duas vezes. */
+  .print-head ~ .page-head .page-eyebrow,
+  .print-head ~ .page-head .page-title,
+  .print-head ~ .case-hero .case-empresa,
+  .print-head ~ * .page-eyebrow,
+  .print-head ~ * .page-title {
+    display: none;
+  }
+
+  .print-head ~ .page-head,
+  .print-head ~ .case-hero {
+    border: none;
+    padding: 0 0 6pt;
+    margin-bottom: 10pt;
+    background: none !important;
+  }
+
+  /* --- Tipografia do documento --- */
+  h1 {
+    font-size: 17pt;
+  }
+  h2 {
+    font-size: 14pt;
+    margin-top: 14pt;
+  }
+  h3 {
+    font-size: 11.5pt;
+    margin-top: 11pt;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    page-break-after: avoid;
+    break-after: avoid;
+    color: #000 !important;
+  }
+
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  a {
+    color: #000 !important;
+    text-decoration: none;
+  }
+
+  /* --- Blocos nao podem quebrar no meio --- */
+  .card,
+  .callout,
+  .kpi-card,
+  .case-block,
+  .quiz-question,
+  .exercise-item,
+  table,
+  figure,
+  .chart-wrap {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .card,
+  .callout {
+    border: 1px solid #ccc !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    padding: 8pt 10pt;
+  }
+
+  .callout {
+    border-left: 3pt solid #147a3c !important;
+  }
+
+  .table-wrap {
+    overflow: visible;
+    border: none;
+  }
+
+  table {
+    font-size: 9pt;
+    border: 1px solid #999;
+  }
+  th {
+    background: #eee !important;
+    color: #000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  th,
+  td {
+    border: 1px solid #ccc;
+    padding: 4pt 6pt;
+  }
+
+  .tag {
+    border: 1px solid #999 !important;
+    background: #fff !important;
+    color: #333 !important;
+    font-size: 7.5pt;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    display: block;
+  }
+  .grid > * {
+    margin-bottom: 8pt;
+  }
+
+  .progress {
+    border: 1px solid #999;
+  }
+  .progress-bar {
+    background: #147a3c !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  svg {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    max-width: 100%;
+  }
+
+  /* Campos preenchidos precisam aparecer no papel */
+  input,
+  textarea,
+  select {
+    border: 1px solid #999 !important;
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 9.5pt;
+  }
+  textarea {
+    min-height: auto;
+    height: auto;
+  }
+
+  .page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .avoid-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
